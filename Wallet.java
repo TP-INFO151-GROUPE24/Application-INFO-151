@@ -5,12 +5,14 @@ public class Wallet {
     private String identifiantUtilisateur;
     private String codeDevise;
     private BigDecimal solde;
+    private boolean commercant;
 
     public Wallet(String identifiant, String identifiantUtilisateur, String codeDevise, BigDecimal solde){
         this.identifiant = identifiant;
         this.identifiantUtilisateur = identifiantUtilisateur;
         this.codeDevise = codeDevise;
         this.solde = solde;
+
     }
     
     public String getidentifiant(){
@@ -39,8 +41,16 @@ public class Wallet {
         if(montant.compareTo(solde) > 0){
             return false;
         }
+        
         solde = solde.subtract(montant);
         return true;
-    }                                
+    }
+        public boolean estCommercant(){
+            return commercant;
+        }
+        public void setcommercant(boolean commercant){
+            this.commercant = commercant;
+        }    
+
 
 }
